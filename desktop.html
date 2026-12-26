@@ -145,7 +145,7 @@ function savePart(c,p,d,sync){
 if(p)Object.assign(p,d);else{p={id:uid(),g:uid(),t:Date.now(),...d};c.parts.unshift(p)}
 put('cars',c);const names=[...new Set([c.name,...p.fits])];
 cars.forEach(o=>{if(o===c)return;const k=o.parts.find(x=>x.g===p.g),f=names.filter(n=>n!==o.name);
-if(k){Object.assign(k,shared(p),{fits:f});put('cars',o)}
+if(k){if(sync&&!names.includes(o.name)){o.parts=o.parts.filter(x=>x!==k)}else Object.assign(k,shared(p),{fits:f});put('cars',o)}
 else if(sync&&p.fits.includes(o.name)){o.parts.unshift({...shared(p),id:uid(),g:p.g,t:Date.now(),fits:f});put('cars',o)}})}
 function partDrawer(e){if(!cars.length)return alert('Avval chapdagi “+” bilan mashina qo‘shing.');
 const p=e&&e.p,c=e?e.c:(byId(sel)||cars[0]);let photos=p?p.photos.slice():[],fits=p?p.fits.slice():[];
